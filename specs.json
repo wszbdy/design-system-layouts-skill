@@ -1,0 +1,290 @@
+{
+  "version": "2.0.0",
+  "systems": {
+    "hig": {
+      "id": "hig",
+      "aliases": ["apple", "apple-hig", "ios", "macos", "visionos"],
+      "name": "Apple Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "unit": "pt",
+      "base": 8,
+      "subGrid": 4,
+      "cssPrefix": "--hig",
+      "spacing": {
+        "space-0": { "px": 0, "css": "--hig-space-0" },
+        "space-1": { "px": 4, "css": "--hig-space-1" },
+        "space-2": { "px": 8, "css": "--hig-space-2" },
+        "space-3": { "px": 12, "css": "--hig-space-3" },
+        "space-4": { "px": 16, "css": "--hig-space-4" },
+        "space-5": { "px": 20, "css": "--hig-space-5" },
+        "space-6": { "px": 24, "css": "--hig-space-6" },
+        "space-7": { "px": 28, "css": "--hig-space-7" },
+        "space-8": { "px": 32, "css": "--hig-space-8" },
+        "space-10": { "px": 40, "css": "--hig-space-10" },
+        "space-12": { "px": 48, "css": "--hig-space-12" }
+      },
+      "negativeSpacing": {},
+      "layoutTokens": {
+        "margin-compact": { "px": 16, "css": "--hig-margin-compact" },
+        "margin-regular": { "px": 20, "css": "--hig-margin-regular" },
+        "hit-touch": { "px": 44, "css": "--hig-hit-touch" },
+        "hit-vision": { "px": 60, "css": "--hig-hit-vision" },
+        "readable-max": { "px": 680, "css": "--hig-readable-max" }
+      },
+      "breakpoints": {
+        "compact": { "min": 0, "max": 671, "margin": 16 },
+        "regular": { "min": 672, "max": 1023, "margin": 20 },
+        "wide": { "min": 1024, "margin": 28 }
+      },
+      "hitTarget": { "touch": 44, "desktop": 28, "spatial": 60, "minGap": 8 },
+      "readableMaxWidth": 720,
+      "rules": [
+        "Use env(safe-area-inset-*) + viewport-fit=cover for pinned chrome/controls",
+        "Concentric corner radius: R_outer = R_inner + padding",
+        "Cap single-column reading width to 640-720px (60-75ch)",
+        "Adapt by Size Classes (Compact/Regular), not device models"
+      ]
+    },
+    "m3": {
+      "id": "m3",
+      "aliases": ["material", "material-design-3", "material3", "md3", "google"],
+      "name": "Google Material Design 3",
+      "url": "https://m3.material.io/foundations/layout",
+      "unit": "dp",
+      "base": 8,
+      "subGrid": 4,
+      "cssPrefix": "--m3",
+      "spacing": {
+        "space-0": { "px": 0, "css": "--m3-space-0" },
+        "space-1": { "px": 4, "css": "--m3-space-1" },
+        "space-2": { "px": 8, "css": "--m3-space-2" },
+        "space-3": { "px": 12, "css": "--m3-space-3" },
+        "space-4": { "px": 16, "css": "--m3-space-4" },
+        "space-5": { "px": 20, "css": "--m3-space-5" },
+        "space-6": { "px": 24, "css": "--m3-space-6" },
+        "space-8": { "px": 32, "css": "--m3-space-8" },
+        "space-10": { "px": 40, "css": "--m3-space-10" },
+        "space-12": { "px": 48, "css": "--m3-space-12" },
+        "space-16": { "px": 64, "css": "--m3-space-16" }
+      },
+      "negativeSpacing": {},
+      "layoutTokens": {
+        "margin-compact": { "px": 16, "css": "--m3-margin-compact" },
+        "margin-medium": { "px": 24, "css": "--m3-margin-medium" },
+        "pane-spacer": { "px": 24, "css": "--m3-pane-spacer" },
+        "pane-fixed": { "px": 360, "css": "--m3-pane-fixed" },
+        "pane-fixed-lg": { "px": 412, "css": "--m3-pane-fixed-lg" },
+        "nav-rail": { "px": 80, "css": "--m3-nav-rail" },
+        "nav-drawer": { "px": 360, "css": "--m3-nav-drawer" },
+        "touch-min": { "px": 48, "css": "--m3-touch-min" }
+      },
+      "breakpoints": {
+        "compact": { "min": 0, "max": 599, "margin": 16, "panes": 1, "nav": "bar" },
+        "medium": { "min": 600, "max": 839, "margin": 24, "panes": 1, "nav": "rail" },
+        "expanded": { "min": 840, "max": 1199, "margin": 24, "panes": 2, "nav": "rail" },
+        "large": { "min": 1200, "max": 1599, "margin": 24, "panes": 2, "nav": "drawer" },
+        "extra-large": { "min": 1600, "margin": 24, "panes": 3, "nav": "drawer" }
+      },
+      "heightBreakpoints": { "compact": 480, "medium": 900 },
+      "hitTarget": { "touch": 48, "desktop": 40, "minGap": 8 },
+      "readableMaxWidth": 840,
+      "rules": [
+        "Canonical layouts: List-Detail (360/412dp fixed + 24dp spacer + flex), Supporting Pane (70/30 or 360dp), Feed grid",
+        "Nav transitions: Compact=Bottom Bar, Medium/Expanded=80dp Rail, Large/XL=360dp Drawer",
+        "Use logical CSS props (padding-inline, margin-inline) for LTR/RTL",
+        "Align pane spacer with foldable hinge/fold"
+      ]
+    },
+    "fluent": {
+      "id": "fluent",
+      "aliases": ["fluent2", "fluent-2", "microsoft", "microsoft-fluent-2"],
+      "name": "Microsoft Fluent 2",
+      "url": "https://fluent2.microsoft.design/layout",
+      "unit": "px",
+      "base": 4,
+      "subGrid": 2,
+      "cssPrefix": "--spacing",
+      "directional": true,
+      "spacing": {
+        "None": { "px": 0, "css": "--spacingHorizontalNone", "cssV": "--spacingVerticalNone" },
+        "XXS": { "px": 2, "css": "--spacingHorizontalXXS", "cssV": "--spacingVerticalXXS" },
+        "XS": { "px": 4, "css": "--spacingHorizontalXS", "cssV": "--spacingVerticalXS" },
+        "SNudge": { "px": 6, "css": "--spacingHorizontalSNudge", "cssV": "--spacingVerticalSNudge" },
+        "S": { "px": 8, "css": "--spacingHorizontalS", "cssV": "--spacingVerticalS" },
+        "MNudge": { "px": 10, "css": "--spacingHorizontalMNudge", "cssV": "--spacingVerticalMNudge" },
+        "M": { "px": 12, "css": "--spacingHorizontalM", "cssV": "--spacingVerticalM" },
+        "L": { "px": 16, "css": "--spacingHorizontalL", "cssV": "--spacingVerticalL" },
+        "XL": { "px": 20, "css": "--spacingHorizontalXL", "cssV": "--spacingVerticalXL" },
+        "XXL": { "px": 24, "css": "--spacingHorizontalXXL", "cssV": "--spacingVerticalXXL" },
+        "XXXL": { "px": 32, "css": "--spacingHorizontalXXXL", "cssV": "--spacingVerticalXXXL" }
+      },
+      "negativeSpacing": {},
+      "layoutTokens": {
+        "borderRadiusNone": { "px": 0, "css": "--borderRadiusNone" },
+        "borderRadiusSmall": { "px": 2, "css": "--borderRadiusSmall" },
+        "borderRadiusMedium": { "px": 4, "css": "--borderRadiusMedium" },
+        "borderRadiusLarge": { "px": 6, "css": "--borderRadiusLarge" },
+        "borderRadiusXLarge": { "px": 8, "css": "--borderRadiusXLarge" },
+        "borderRadiusCircular": { "px": 10000, "css": "--borderRadiusCircular" }
+      },
+      "breakpoints": {
+        "small": { "min": 320, "max": 479, "cols": 12 },
+        "medium": { "min": 480, "max": 639, "cols": 12 },
+        "large": { "min": 640, "max": 1023, "cols": 12 },
+        "xlarge": { "min": 1024, "max": 1365, "cols": 12 },
+        "xxlarge": { "min": 1366, "max": 1919, "cols": 12 },
+        "xxxlarge": { "min": 1920, "cols": 12 }
+      },
+      "hitTarget": { "touch": 44, "desktop": 32, "minGap": 4 },
+      "readableMaxWidth": 960,
+      "rules": [
+        "4px base ramp; XXS(2)/SNudge(6)/MNudge(10) exist specifically for optical icon/border alignment",
+        "Separate horizontal (--spacingHorizontal*) and vertical (--spacingVertical*) tokens; M(12px) is default inner padding",
+        "12-column grid supports Fixed, Stretch, and Hybrid models"
+      ]
+    },
+    "carbon": {
+      "id": "carbon",
+      "aliases": ["ibm", "ibm-carbon", "cds"],
+      "name": "IBM Carbon Design System",
+      "url": "https://carbondesignsystem.com/building-blocks/spacing/",
+      "unit": "px",
+      "base": 8,
+      "subGrid": 2,
+      "cssPrefix": "--cds",
+      "spacing": {
+        "spacing-01": { "px": 2, "css": "--cds-spacing-01" },
+        "spacing-02": { "px": 4, "css": "--cds-spacing-02" },
+        "spacing-03": { "px": 8, "css": "--cds-spacing-03" },
+        "spacing-04": { "px": 12, "css": "--cds-spacing-04" },
+        "spacing-05": { "px": 16, "css": "--cds-spacing-05" },
+        "spacing-06": { "px": 24, "css": "--cds-spacing-06" },
+        "spacing-07": { "px": 32, "css": "--cds-spacing-07" },
+        "spacing-08": { "px": 40, "css": "--cds-spacing-08" },
+        "spacing-09": { "px": 48, "css": "--cds-spacing-09" },
+        "spacing-10": { "px": 64, "css": "--cds-spacing-10" },
+        "spacing-11": { "px": 80, "css": "--cds-spacing-11" },
+        "spacing-12": { "px": 96, "css": "--cds-spacing-12" },
+        "spacing-13": { "px": 160, "css": "--cds-spacing-13" }
+      },
+      "negativeSpacing": {},
+      "layoutTokens": {
+        "gutter-wide": { "px": 32, "css": "--cds-gutter-wide" },
+        "gutter-narrow": { "px": 16, "css": "--cds-gutter-narrow" },
+        "gutter-condensed": { "px": 1, "css": "--cds-gutter-condensed" }
+      },
+      "breakpoints": {
+        "sm": { "min": 320, "max": 671, "cols": 4, "margin": 0, "gutter": 32 },
+        "md": { "min": 672, "max": 1055, "cols": 8, "margin": 16, "gutter": 32 },
+        "lg": { "min": 1056, "max": 1311, "cols": 16, "margin": 16, "gutter": 32 },
+        "xlg": { "min": 1312, "max": 1583, "cols": 16, "margin": 16, "gutter": 32 },
+        "max": { "min": 1584, "cols": 16, "margin": 24, "gutter": 32 }
+      },
+      "hitTarget": { "touch": 44, "desktop": 32, "minGap": 8 },
+      "readableMaxWidth": 960,
+      "rules": [
+        "Closed 13-step scale (01..13); internal component padding uses 01-05 (2-16px), layout gaps use 05-13 (16-160px)",
+        "2x Grid doubles columns 4 -> 8 -> 16 across sm(320)/md(672)/lg(1056)/xlg(1312)/max(1584)",
+        "Gutter modes: Wide 32px (default text/forms), Narrow 16px (hanging containers), Condensed 1px (tile matrices)"
+      ]
+    },
+    "atlassian": {
+      "id": "atlassian",
+      "aliases": ["ads", "atlassian-design", "atlaskit"],
+      "name": "Atlassian Design System",
+      "url": "https://atlassian.design/foundations/spacing/",
+      "unit": "px",
+      "base": 8,
+      "subGrid": 2,
+      "cssPrefix": "--ds",
+      "spacing": {
+        "space.0": { "px": 0, "css": "--ds-space-0" },
+        "space.025": { "px": 2, "css": "--ds-space-025" },
+        "space.050": { "px": 4, "css": "--ds-space-050" },
+        "space.075": { "px": 6, "css": "--ds-space-075" },
+        "space.100": { "px": 8, "css": "--ds-space-100" },
+        "space.150": { "px": 12, "css": "--ds-space-150" },
+        "space.200": { "px": 16, "css": "--ds-space-200" },
+        "space.250": { "px": 20, "css": "--ds-space-250" },
+        "space.300": { "px": 24, "css": "--ds-space-300" },
+        "space.400": { "px": 32, "css": "--ds-space-400" },
+        "space.500": { "px": 40, "css": "--ds-space-500" },
+        "space.600": { "px": 48, "css": "--ds-space-600" },
+        "space.800": { "px": 64, "css": "--ds-space-800" },
+        "space.1000": { "px": 80, "css": "--ds-space-1000" }
+      },
+      "negativeSpacing": {
+        "space.negative.025": { "px": -2, "css": "--ds-space-negative-025" },
+        "space.negative.050": { "px": -4, "css": "--ds-space-negative-050" },
+        "space.negative.075": { "px": -6, "css": "--ds-space-negative-075" },
+        "space.negative.100": { "px": -8, "css": "--ds-space-negative-100" },
+        "space.negative.150": { "px": -12, "css": "--ds-space-negative-150" },
+        "space.negative.200": { "px": -16, "css": "--ds-space-negative-200" },
+        "space.negative.250": { "px": -20, "css": "--ds-space-negative-250" },
+        "space.negative.300": { "px": -24, "css": "--ds-space-negative-300" },
+        "space.negative.400": { "px": -32, "css": "--ds-space-negative-400" }
+      },
+      "layoutTokens": {},
+      "breakpoints": {
+        "xxs": { "min": 0 },
+        "xs": { "min": 480 },
+        "sm": { "min": 768 },
+        "md": { "min": 1024 },
+        "lg": { "min": 1440 },
+        "xl": { "min": 1768 }
+      },
+      "hitTarget": { "touch": 44, "desktop": 32, "minGap": 8 },
+      "readableMaxWidth": 900,
+      "rules": [
+        "space.100 = 8px (100% base); percentage multipliers eliminate lookup friction",
+        "Parent-owned spacing via Stack (flex-col gap), Inline (flex-row wrap gap), Box (padding only)",
+        "Negative tokens (-2..-32px) only for intentional padding breakout or avatar overlap; grid for macro, tokens for micro"
+      ]
+    },
+    "antd": {
+      "id": "antd",
+      "aliases": ["ant", "ant-design", "antdesign"],
+      "name": "Ant Design",
+      "url": "https://ant.design/docs/spec/layout",
+      "unit": "px",
+      "base": 8,
+      "subGrid": 4,
+      "cssPrefix": "--antd",
+      "spacing": {
+        "paddingXXS": { "px": 4, "css": "--antd-space-xxs" },
+        "paddingXS": { "px": 8, "css": "--antd-space-xs" },
+        "paddingSM": { "px": 12, "css": "--antd-space-sm" },
+        "padding": { "px": 16, "css": "--antd-space" },
+        "paddingMD": { "px": 20, "css": "--antd-space-md" },
+        "paddingLG": { "px": 24, "css": "--antd-space-lg" },
+        "paddingXL": { "px": 32, "css": "--antd-space-xl" }
+      },
+      "negativeSpacing": {},
+      "layoutTokens": {
+        "header-height": { "px": 64, "css": "--antd-header-height" },
+        "header-sub": { "px": 48, "css": "--antd-header-sub" },
+        "header-landing": { "px": 80, "css": "--antd-header-landing" },
+        "sider-width": { "px": 208, "css": "--antd-sider-width" },
+        "sider-collapsed": { "px": 64, "css": "--antd-sider-collapsed" },
+        "space-small": { "px": 8, "css": "--antd-gap-sm" },
+        "space-middle": { "px": 16, "css": "--antd-gap-md" },
+        "space-large": { "px": 24, "css": "--antd-gap-lg" }
+      },
+      "breakpoints": {
+        "xs": { "min": 0, "max": 575, "cols": 24, "gutter": 8 },
+        "sm": { "min": 576, "max": 767, "cols": 24, "gutter": 16 },
+        "md": { "min": 768, "max": 991, "cols": 24, "gutter": 24 },
+        "lg": { "min": 992, "max": 1199, "cols": 24, "gutter": 24 },
+        "xl": { "min": 1200, "max": 1599, "cols": 24, "gutter": 24 },
+        "xxl": { "min": 1600, "cols": 24, "gutter": 32 }
+      },
+      "hitTarget": { "touch": 44, "desktop": 32, "minGap": 8 },
+      "readableMaxWidth": 1200,
+      "rules": [
+        "24-column grid; gutter formula 16+8n (8px xs, 16px sm, 24px md/lg/xl, 32px xxl)",
+        "Nav formulas: Top nav 48+8n (app 64/48px, landing 80/56px), Sider 200+8n (200/208/224/256px)",
+        "Space presets: small=8px, middle=16px, large=24px; 6 templates: Home/Dashboard/List/Table/Details/Form"
+      ]
+    }
+  }
+}
