@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>design-system-layouts-skill v5.0 — 六大布局规范 × Apple/Google 极简风 × Apple Liquid Glass × 20 精选组件全自动建站</title>
+  <meta
+    name="description"
+    content="融合六大主流设计系统布局规范、Apple × Google 极简叙事模式、Apple Liquid Glass 滑动切换器、20 个精选动效组件、7 套配色与 6 套中英文字体搭配，支持智能自动编排与全自动输出零违规完整网站。"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171614'/%3E%3Crect x='5' y='5' width='9' height='9' stroke='%23FDFCFA' stroke-width='2' fill='none'/%3E%3Crect x='18' y='5' width='9' height='9' fill='%23FDFCFA'/%3E%3Crect x='5' y='18' width='9' height='9' fill='%23C84326'/%3E%3Crect x='18' y='18' width='9' height='9' stroke='%23FDFCFA' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1.5" y="1.5" width="5" height="5" stroke="currentColor" stroke-width="1.4" />
+            <rect x="9.5" y="1.5" width="5" height="5" fill="currentColor" />
+            <rect x="1.5" y="9.5" width="5" height="5" fill="currentColor" opacity="0.55" />
+            <rect x="9.5" y="9.5" width="5" height="5" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </span>
+        <span class="brand-name">design-system-layouts</span>
+        <span class="brand-ver">v5.0 Minimal + Glass</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#studio" class="nav-link" id="nav-studio">自动建站</a>
+        <a href="#fonts" class="nav-link" id="nav-fonts">字体规范</a>
+        <a href="#effects" class="nav-link" id="nav-effects">20 精选组件</a>
+        <a href="#systems" class="nav-link" id="nav-systems">布局规范</a>
+        <a href="#playground" class="nav-link" id="nav-playground">引擎演练</a>
+        <a href="#install" class="nav-link" id="nav-install">快速安装</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://github.com/wszbdy/design-system-layouts-skill"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-gh"
+          id="header-github-link"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+          <span class="header-gh-label">GitHub</span>
+        </a>
+        <a href="#studio" class="btn btn-primary btn-sm" id="header-install-cta">自动生成</a>
+      </div>
+    </div>
+
+    <nav class="mobile-nav-strip" aria-label="移动端导航">
+      <a href="#studio" class="nav-link">自动建站</a>
+      <a href="#fonts" class="nav-link">字体规范</a>
+      <a href="#effects" class="nav-link">20 组件</a>
+      <a href="#systems" class="nav-link">布局规范</a>
+      <a href="#playground" class="nav-link">引擎演练</a>
+      <a href="#install" class="nav-link">安装</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow-rule">6 Layout Systems · Apple/Google Minimal · Liquid Glass · 20 FX · 7 Palettes · 6 Fonts</p>
+            <h1 class="hero-title">
+              Apple × Google 极简风与液态玻璃，<br />
+              一键自动生成零违规网站。
+            </h1>
+            <p class="hero-lead">
+              v5.0 融合 <strong>Apple 官网极简叙事（`apple-minimal`）</strong>、零依赖 <strong>Apple Liquid Glass 滑动切换器（2）</strong>、<strong>React Bits（12）</strong>、<strong>Aceternity UI（4）</strong> 与 <strong>Motion Primitives（2）</strong> 共 <strong>20 个精选组件</strong>，叠加 <strong>7 套多配色（含苹果极简蓝）</strong> 与 <strong>6 套中英文字体</strong>，自动搭配并零违规输出完整单文件网站。
+            </p>
+            <div class="hero-actions">
+              <a href="#studio" class="btn btn-primary" id="hero-cta-studio">进入全自动建站工坊</a>
+              <a href="#fonts" class="btn btn-secondary" id="hero-cta-fonts">浏览 6 套中英文字体</a>
+              <a href="#effects" class="btn btn-secondary" id="hero-cta-effects">预览 20 组件 × 7 配色</a>
+            </div>
+          </div>
+
+          <aside class="hero-specimen" aria-label="v5.0 极简引擎、液态玻璃与字体摘要">
+            <div class="specimen-bar">
+              <span>design-system-layouts · v5.0 Minimal + Glass</span>
+              <span class="specimen-status">
+                <span class="specimen-status-dot" aria-hidden="true"></span>
+                0 violations
+              </span>
+            </div>
+            <div class="specimen-body">
+              <div class="hero-orb-strip">
+                <div class="hero-orb-mini" aria-hidden="true">
+                  <span class="hero-orb-ring"></span>
+                  <span class="hero-orb-core"></span>
+                </div>
+                <div class="hero-orb-copy">
+                  <span class="hero-orb-title">Apple × Google 极简模式 · Apple Liquid Glass 滑动切换</span>
+                  <span class="hero-orb-sub">支持 apple-minimal 与 studio-showcase 双模式一键切换</span>
+                </div>
+              </div>
+
+              <div class="specimen-row-list">
+                <div class="specimen-row">
+                  <span class="specimen-key">specs.json</span>
+                  <span class="specimen-desc">6 家官方布局与断点规范</span>
+                  <span class="specimen-metric">30 组令牌</span>
+                </div>
+                <div class="specimen-row">
+                  <span class="specimen-key">effects.json</span>
+                  <span class="specimen-desc">4 库 20 组件 × 7 配色 × 6 字体 × 2 风格</span>
+                  <span class="specimen-metric">双模式生成</span>
+                </div>
+                <div class="specimen-row">
+                  <span class="specimen-key">composer.mjs</span>
+                  <span class="specimen-desc">极简液态玻璃 + 5 槽位自动编排</span>
+                  <span class="specimen-metric">12 站 0 违规</span>
+                </div>
+              </div>
+
+              <div class="specimen-terminal" role="region" aria-label="CLI 全自动建站示例">
+                <div><span class="t-prompt">$</span> node scripts/ds.mjs generate product-launch --style apple-minimal --out index.html --audit</div>
+                <div class="t-ok">Generated [product-launch/apple-minimal/hig/dark/apple-keynote/apple-neo] · Auto-audit: 0 issues</div>
+                <div><span class="t-prompt">$</span> node scripts/ds.mjs self-test</div>
+                <div class="t-ok">SELF-TEST PASS: 6 systems, 4 libs (20 FX), 2 styles, 12 generated sites 0-violation audited</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="telemetry-strip" aria-label="关键指标">
+          <div class="telemetry-item">
+            <span class="telemetry-value">2 模式</span>
+            <span class="telemetry-label">Apple/Google 极简叙事 + 多配色动效舞台</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">20 × 7</span>
+            <span class="telemetry-label">20 个精选与液态玻璃组件 × 7 套多配色</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">100%</span>
+            <span class="telemetry-label">双模式 × 六大设计系统共 12 站零违规通过审计</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">0 deps</span>
+            <span class="telemetry-label">原生 CSS/JS 液态玻璃滑块，支持纯离线导出</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Full-Auto Website Generator & Smart Component Composer -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">01 / APPLE MINIMAL + CURATED AUTO-COMPOSER STUDIO</p>
+            <h2 class="section-title">全自动网站生成工坊与液态玻璃编排</h2>
+          </div>
+          <p class="section-subtitle">
+            支持一键切换 <strong>Apple × Google 极简叙事（含 Apple Liquid Glass 滑动切换器）</strong> 与 <strong>多配色动效舞台</strong>，自动编排 5 大功能槽位并输出零违规单文件 <code>index.html</code>。
+          </p>
+        </div>
+
+        <div class="studio-shell">
+          <div class="studio-controls">
+            <div>
+              <p class="field-label" style="margin-bottom: var(--cds-spacing-02);">1. 选择目标网站场景（自动匹配架构风格、布局规范、默认配色、字体与文案骨架）</p>
+              <div class="studio-scenario-row" id="studio-scenarios" role="group" aria-label="选择网站场景"></div>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin-bottom: var(--cds-spacing-02);">2. 选择同类型配色方案（含苹果极简蓝 × 纯黑白灰及 6 套多色极光色域）</p>
+              <div class="studio-palette-row" id="studio-palettes" role="group" aria-label="选择同类型多配色方案"></div>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin-bottom: var(--cds-spacing-02);">3. 选择中英文字体搭配（标题 · 正文 · 等宽数据，联动字重、字距与行高）</p>
+              <div class="studio-font-row" id="studio-fonts" role="group" aria-label="选择中英文字体搭配"></div>
+            </div>
+
+            <div class="studio-param-grid">
+              <label class="field-stack" for="studio-style">
+                <span class="field-label">页面架构风格</span>
+                <select id="studio-style" class="select-input">
+                  <option value="auto">自动推荐（随场景/强度）</option>
+                  <option value="apple-minimal">苹果×谷歌极简 + 液态玻璃 (apple-minimal)</option>
+                  <option value="studio-showcase">多配色动效舞台 (studio-showcase)</option>
+                </select>
+              </label>
+
+              <label class="field-stack" for="studio-system">
+                <span class="field-label">设计系统规范</span>
+                <select id="studio-system" class="select-input">
+                  <option value="auto">自动推荐（随场景）</option>
+                  <option value="hig">Apple HIG (hig)</option>
+                  <option value="m3">Material Design 3 (m3)</option>
+                  <option value="fluent">Microsoft Fluent 2 (fluent)</option>
+                  <option value="carbon">IBM Carbon (carbon)</option>
+                  <option value="atlassian">Atlassian (atlassian)</option>
+                  <option value="antd">Ant Design (antd)</option>
+                </select>
+              </label>
+
+              <label class="field-stack" for="studio-mood">
+                <span class="field-label">动效强度与预算</span>
+                <select id="studio-mood" class="select-input">
+                  <option value="subtle" selected>克制 Subtle (Cost ≤ 7)</option>
+                  <option value="balanced">均衡 Balanced (Cost ≤ 9)</option>
+                  <option value="expressive">张力 Expressive (Cost ≤ 12)</option>
+                </select>
+              </label>
+
+              <label class="field-stack" for="studio-theme">
+                <span class="field-label">明暗主题</span>
+                <select id="studio-theme" class="select-input">
+                  <option value="auto">自动推荐（随场景）</option>
+                  <option value="dark">深色 Dark</option>
+                  <option value="light">浅色 Light</option>
+                </select>
+              </label>
+
+              <label class="field-stack" for="studio-brand">
+                <span class="field-label">品牌名称（实时生效）</span>
+                <input id="studio-brand" class="text-input" type="text" placeholder="留空使用场景默认品牌" />
+              </label>
+
+              <label class="field-stack" for="studio-headline">
+                <span class="field-label">主标题文案（实时生效）</span>
+                <input id="studio-headline" class="text-input" type="text" placeholder="留空使用场景默认主标题" />
+              </label>
+            </div>
+
+            <div class="studio-action-bar">
+              <div class="studio-health" id="studio-health"></div>
+              <div class="studio-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-studio-auto">智能自动搭配</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-studio-remix">换一套组件 + 配色 + 字体 (Remix)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Slot Auto-Paired Recipe Board -->
+          <div class="recipe-board">
+            <div class="pane-heading">
+              <h3 class="pane-title">4. 自动搭配的 5 槽位精选组件（支持单槽微调与冲突检测）</h3>
+              <span class="pane-hint" id="studio-libs-summary"></span>
+            </div>
+            <div class="recipe-slot-grid" id="studio-slot-grid"></div>
+            <div class="studio-alerts" id="studio-alerts" hidden></div>
+          </div>
+
+          <!-- Live Generated Website Preview & Export -->
+          <div class="preview-stage">
+            <div class="preview-chrome">
+              <div class="preview-vp-group" role="group" aria-label="切换预览视口宽度">
+                <button type="button" class="vp-switch-btn" id="vp-preview-desktop" aria-pressed="true" data-preview-w="100%">桌面 100%</button>
+                <button type="button" class="vp-switch-btn" id="vp-preview-tablet" aria-pressed="false" data-preview-w="768px">平板 768px</button>
+                <button type="button" class="vp-switch-btn" id="vp-preview-mobile" aria-pressed="false" data-preview-w="390px">手机 390px</button>
+              </div>
+              <div class="preview-export-group">
+                <label class="webfonts-toggle" for="studio-webfonts" title="导出 HTML 时自动注入 Google Fonts 在线字体链接；取消勾选则生成 100% 离线零外链版本">
+                  <input type="checkbox" id="studio-webfonts" checked />
+                  <span>导出含 Google Fonts</span>
+                </label>
+                <a class="btn btn-accent btn-sm" id="btn-download-site" download="index.html" href="#">下载完整网站 (index.html)</a>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-site-html">复制完整源码</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-site-source">查看 / 全选源码</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-gen-cli">复制 CLI 生成命令</button>
+              </div>
+            </div>
+
+            <div class="preview-frame-outer">
+              <iframe
+                id="studio-preview-iframe"
+                class="preview-iframe"
+                title="自动生成网站实时交互预览"
+                sandbox="allow-scripts"
+              ></iframe>
+            </div>
+
+            <div class="studio-source-drawer" id="studio-source-drawer" hidden>
+              <div class="studio-source-head">
+                <span class="pane-title" id="studio-source-meta">完整可运行 HTML 源码</span>
+                <div class="preview-export-group">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-select-site-source">全选源码</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-copy-site-source-inline">一键复制源码</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-close-site-source">收起</button>
+                </div>
+              </div>
+              <div class="studio-export-status" id="studio-export-status" hidden role="status" aria-live="polite"></div>
+              <textarea id="studio-source-text" class="studio-source-area" readonly spellcheck="false" aria-label="生成的完整网站 HTML 源码"></textarea>
+            </div>
+
+            <div class="preview-cli-strip">
+              <div class="cmd-block">
+                <code id="studio-cli-cmd"></code>
+                <button type="button" class="btn btn-ghost-dark" id="btn-copy-studio-cmd">复制命令</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: 6 Curated Bilingual Typography Pairings Showcase -->
+    <section class="section" id="fonts">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">02 / BILINGUAL TYPOGRAPHY SYSTEM · 6 CURATED PAIRINGS</p>
+            <h2 class="section-title">6 套中英文字体搭配与排版标样</h2>
+          </div>
+          <p class="section-subtitle">
+            每套字体均定义完整的 <strong>标题（Display）· 正文（Body）· 等宽数据（Mono）</strong> 三层字族栈及字重、字距、行高参数。导出网站与 CLI 默认注入 Google Fonts，离线环境下也会按衬线 / 几何无衬线 / 苹方 / 微软雅黑 / 等宽自动优雅回退。
+          </p>
+        </div>
+
+        <div class="font-strategy-strip">
+          <div class="font-strategy-item">
+            <span class="font-strategy-tag">ONLINE / 导出默认</span>
+            <span>自动注入对应 <code>Google Fonts</code> 在线字体链接，且站内切换 6 套字体时按需动态加载。</span>
+          </div>
+          <div class="font-strategy-item">
+            <span class="font-strategy-tag">OFFLINE / 零外链</span>
+            <span>取消「导出含 Google Fonts」或 CLI 加 <code>--no-webfonts</code>，即可输出 100% 离线零外链版本。</span>
+          </div>
+        </div>
+
+        <div class="font-specimen-grid" id="font-specimen-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: Curated 18 Components × 6 Colorway Palettes Interactive Gallery -->
+    <section class="section" id="effects">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">03 / 18 CURATED COMPONENTS × 6 COLORWAY PALETTES</p>
+            <h2 class="section-title">18 个精选组件 × 6 套同类型多配色画廊</h2>
+          </div>
+          <p class="section-subtitle">
+            仅收录你最终保留的 <strong>React Bits（12）· Aceternity UI（4）· Motion Primitives（2）</strong>。点击顶部全局配色条或任意卡片上的色点，即可实时对比同类型组件在 6 套配色下的效果，并一键将「组件 + 当前配色」装入上方网站。
+          </p>
+        </div>
+
+        <div class="fx-filter-stack">
+          <div class="fx-filter-row" id="fx-palette-filters" role="group" aria-label="全局切换画廊同类型配色"></div>
+          <div class="fx-filter-row" id="fx-lib-filters" role="group" aria-label="按精选组件库筛选"></div>
+          <div class="fx-filter-row" id="fx-slot-filters" role="group" aria-label="按功能槽位筛选"></div>
+        </div>
+
+        <div class="fx-grid" id="fx-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Interactive 6-System Layout Spec Explorer -->
+    <section class="section" id="systems">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">04 / LAYOUT SPECIFICATION EXPLORER</p>
+            <h2 class="section-title">六大设计系统布局规范全景</h2>
+          </div>
+          <p class="section-subtitle">
+            所有数值均实时驱动自 <code>specs.json</code>。切换任意设计系统，查看比例尺间距刻度、拖拽视口模拟响应式栅格与断点，点击任意令牌即可复制 CSS 变量。
+          </p>
+        </div>
+
+        <div class="system-tabs" role="tablist" aria-label="选择设计系统" id="system-tablist"></div>
+
+        <article class="explorer-sheet" id="system-panel" role="tabpanel" aria-live="polite">
+          <div class="explorer-head">
+            <div class="explorer-title-group">
+              <h3 class="explorer-sys-name" id="exp-sys-name">
+                <span class="sys-color-dot" aria-hidden="true"></span>
+                <span>IBM Carbon Design System</span>
+              </h3>
+              <p class="explorer-aliases" id="exp-aliases"></p>
+            </div>
+            <div class="explorer-meta-strip" id="exp-meta-strip"></div>
+          </div>
+
+          <div class="explorer-body">
+            <div class="explorer-pane">
+              <div class="pane-heading">
+                <h4 class="pane-title">间距刻度比例尺</h4>
+                <span class="pane-hint">点击任意行复制 var()</span>
+              </div>
+              <div class="ruler-list" id="exp-ruler-list"></div>
+              <div class="ruler-subblock" id="exp-negative-block" hidden>
+                <div class="subblock-label">负值间距令牌 (Negative Spacing)</div>
+                <div class="ruler-list" id="exp-negative-list"></div>
+              </div>
+              <div class="ruler-subblock" id="exp-layout-block" hidden>
+                <div class="subblock-label">布局与结构常量 (Layout Tokens)</div>
+                <div class="layout-token-grid" id="exp-layout-list"></div>
+              </div>
+            </div>
+
+            <div class="explorer-pane">
+              <div class="pane-heading">
+                <h4 class="pane-title">响应式断点与栅格模拟器</h4>
+                <span class="pane-hint">拖拽宽度实时观测</span>
+              </div>
+
+              <div class="vp-controls">
+                <div class="vp-slider-row">
+                  <label for="vp-width-slider" class="sr-only">模拟视口宽度</label>
+                  <input id="vp-width-slider" class="vp-range" type="range" min="320" max="1920" step="1" value="1056" />
+                  <span class="vp-readout" id="vp-width-readout">1056px</span>
+                </div>
+                <div class="bp-presets" id="exp-bp-presets" role="group" aria-label="官方断点预设"></div>
+              </div>
+
+              <div class="grid-stage">
+                <div class="grid-stage-chrome">
+                  <span id="grid-stage-label">Active Breakpoint</span>
+                  <span id="grid-stage-detail">16 cols · gutter 32px</span>
+                </div>
+                <div class="grid-canvas-frame" id="grid-canvas-frame" aria-label="响应式栅格示意图"></div>
+              </div>
+
+              <div class="bp-stats" id="exp-bp-stats"></div>
+
+              <div class="pane-heading">
+                <h4 class="pane-title">官方核心布局规则</h4>
+                <span class="pane-hint" id="exp-rules-count"></span>
+              </div>
+              <ol class="rules-list" id="exp-rules-list"></ol>
+            </div>
+          </div>
+        </article>
+
+        <div class="matrix-wrap">
+          <table class="spec-table" aria-label="六大设计系统横向对比">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>设计系统</th>
+                <th>基准与刻度</th>
+                <th>栅格 / 断点核心</th>
+                <th>最小热区</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive ds.mjs Engine Playground -->
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">05 / LIVE DETERMINISTIC ENGINE</p>
+            <h2 class="section-title">在线演练：ds.mjs 确定性引擎</h2>
+          </div>
+          <p class="section-subtitle">
+            在浏览器内直接运行与 <code>scripts/ds.mjs</code> 相同的确定性算法：一键生成 5 种前端令牌、实时审计 CSS / TSX 并执行 <code>--fix</code>，或查看 <code>compose</code> 搭配 JSON。
+          </p>
+        </div>
+
+        <div class="playground-shell">
+          <div class="pg-topbar">
+            <div class="pg-mode-tabs" role="tablist" aria-label="选择演练模式">
+              <button type="button" class="pg-mode-btn" id="tab-mode-emit" role="tab" aria-selected="true" aria-controls="panel-emit">
+                emit 令牌生成
+              </button>
+              <button type="button" class="pg-mode-btn" id="tab-mode-audit" role="tab" aria-selected="false" aria-controls="panel-audit">
+                audit 样式审计 &amp; --fix
+              </button>
+              <button type="button" class="pg-mode-btn" id="tab-mode-compose" role="tab" aria-selected="false" aria-controls="panel-compose">
+                compose 搭配配方 JSON
+              </button>
+            </div>
+
+            <div class="pg-controls">
+              <label class="control-group" for="pg-system-select">
+                <span>设计系统</span>
+                <select id="pg-system-select" class="select-input"></select>
+              </label>
+
+              <label class="control-group" for="pg-format-select" id="pg-format-group">
+                <span>输出格式</span>
+                <select id="pg-format-select" class="select-input">
+                  <option value="css">CSS (:root)</option>
+                  <option value="tailwind">Tailwind v4 (@theme)</option>
+                  <option value="scss">SCSS ($var)</option>
+                  <option value="ts">TypeScript (as const)</option>
+                  <option value="json">JSON (Full Spec)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="pg-panel" id="panel-emit" role="tabpanel" aria-labelledby="tab-mode-emit">
+            <div class="cli-bar">
+              <code class="cli-cmd-text" id="emit-cli-cmd"></code>
+              <div class="cli-bar-actions">
+                <span class="byte-badge" id="emit-byte-count"></span>
+                <button type="button" class="btn btn-ghost-dark" id="btn-copy-emit">复制代码</button>
+              </div>
+            </div>
+            <pre class="code-block-pre"><code id="emit-code-output"></code></pre>
+          </div>
+
+          <div class="pg-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-mode-audit" hidden>
+            <div class="audit-toolbar">
+              <div class="preset-row" role="group" aria-label="选择审计预设样本">
+                <button type="button" class="btn btn-secondary btn-sm" id="preset-css-mixed" data-preset="mixed">
+                  综合 CSS（含 calc / 540px / 断点 / 热区）
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="preset-tsx-inline" data-preset="tsx">
+                  React TSX 内联样式
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="preset-card-drift" data-preset="card">
+                  常见偏离栅格样式
+                </button>
+              </div>
+              <code class="mono" style="font-size: 12px; color: var(--ink-muted);" id="audit-cli-preview"></code>
+            </div>
+
+            <div class="audit-grid">
+              <div class="editor-shell">
+                <div class="editor-head">
+                  <span id="audit-filename">sample.css</span>
+                  <span>支持直接编辑，实时重算审计</span>
+                </div>
+                <label for="audit-editor" class="sr-only">待审计样式代码</label>
+                <textarea id="audit-editor" class="code-textarea" spellcheck="false"></textarea>
+              </div>
+
+              <div class="audit-report" aria-live="polite">
+                <div class="report-status-row">
+                  <span class="exit-badge" id="audit-exit-badge">exit 0 · PASS</span>
+                  <span class="mono" style="font-size: 12px; color: var(--ink-muted);" id="audit-summary-line"></span>
+                </div>
+                <div class="audit-counters" id="audit-counters"></div>
+                <div class="issue-list" id="audit-issue-list"></div>
+                <div class="fix-diff-box" id="audit-fix-preview" hidden></div>
+                <div class="audit-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-audit-dry-run">预览 --fix 差异</button>
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-audit-apply">执行 --fix --apply</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-audit-reset">重置样本</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-panel" id="panel-compose" role="tabpanel" aria-labelledby="tab-mode-compose" hidden>
+            <div class="cli-bar">
+              <code class="cli-cmd-text" id="compose-cli-cmd"></code>
+              <div class="cli-bar-actions">
+                <button type="button" class="btn btn-ghost-dark" id="btn-copy-compose-json">复制配方 JSON</button>
+              </div>
+            </div>
+            <pre class="code-block-pre"><code id="compose-json-output"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Architecture Highlights -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">06 / ARCHITECTURE</p>
+            <h2 class="section-title">为什么不是纯 Prompt 或零散组件堆砌？</h2>
+          </div>
+          <p class="section-subtitle">
+            盲目堆叠炫酷特效与随意混用字体会让页面卡顿、失序。v4.1 将 18 个精选高质感组件、6 套多配色色域、6 套中英文字体栈与六大布局规范统一到确定性引擎中，让「高级感」可量化、可换色换字、可自动验证。
+          </p>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-cell">
+            <span class="arch-num">01 / DUAL SSOT</span>
+            <h3 class="arch-title">双单一真相源</h3>
+            <p class="arch-body">
+              <code>specs.json</code> 管空间与栅格，<code>effects.json</code> 管 3 大精选库 18 个核心组件、6 套配色与 6 套中英文字体栈，CLI 与 Web 工坊共享同一份数据。
+            </p>
+          </article>
+          <article class="arch-cell">
+            <span class="arch-num">02 / CHOREOGRAPHY</span>
+            <h3 class="arch-title">自动搭配 · 配色 × 字体联动</h3>
+            <p class="arch-body">
+              <code>compose</code> 按 5 大槽位自动选优：互斥检测避免重材质叠加过载，同步匹配最契合场景与设计系统的配色与中英文字族。
+            </p>
+          </article>
+          <article class="arch-cell">
+            <span class="arch-num">03 / AUTO-BUILD</span>
+            <h3 class="arch-title">全自动输出零违规网站</h3>
+            <p class="arch-body">
+              <code>generate</code> 自动注入官方设计系统令牌、5 槽位交互脚本、6 配色 × 6 字体切换器与 Google Fonts（支持 <code>--no-webfonts</code> 纯离线模式）。
+            </p>
+          </article>
+          <article class="arch-cell">
+            <span class="arch-num">04 / AUDIT</span>
+            <h3 class="arch-title">多语法毫秒级静态审计</h3>
+            <p class="arch-body">
+              支持 <code>.css/.scss/.less/.html/.tsx/.jsx</code>，自动忽略注释与 <code>calc()/var()/env()</code>，保护 <code>540px</code> 等超刻度布局偏移。
+            </p>
+          </article>
+          <article class="arch-cell">
+            <span class="arch-num">05 / REDUCED MOTION</span>
+            <h3 class="arch-title">无障碍与排版克制</h3>
+            <p class="arch-body">
+              全部自动生成网站内置 <code>prefers-reduced-motion</code> 降级、<code>&gt;= 44px</code> 触控热区、等宽表格数字与可控单栏阅读宽度。
+            </p>
+          </article>
+          <article class="arch-cell">
+            <span class="arch-num">06 / ZERO DRIFT</span>
+            <h3 class="arch-title">一键自检与项目级 Hook</h3>
+            <p class="arch-body">
+              <code>self-test</code> 一次校验 6 套系统、30 组令牌、18 精选组件 × 6 配色 × 6 字体及 6 份自动生成网站审计结果；<code>init-hook</code> 按需守卫工作区。
+            </p>
+          </article>
+        </div>
+
+        <div class="pipeline-sheet" aria-label="v4.1 双真相源全自动建站架构图">
+          <svg class="pipeline-svg" viewBox="0 0 960 228" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="specs.json 与 effects.json 驱动 ds.mjs 与 composer.mjs 自动生成零违规多配色多字体网站">
+            <rect x="16" y="18" width="224" height="58" rx="4" fill="#FDFCFA" stroke="#171614" stroke-width="1.5" />
+            <text x="32" y="42" fill="#C84326" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">specs.json (6 Systems)</text>
+            <text x="32" y="62" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">HIG · M3 · Fluent · Carbon · ADS · AntD</text>
+
+            <rect x="16" y="88" width="224" height="58" rx="4" fill="#FDFCFA" stroke="#171614" stroke-width="1.5" />
+            <text x="32" y="112" fill="#C84326" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">effects.json (18 FX · 6 Pal · 6 Font)</text>
+            <text x="32" y="132" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">3 Curated Libs · Palettes · Fonts</text>
+
+            <rect x="16" y="158" width="224" height="52" rx="4" fill="#FDFCFA" stroke="#D5CFC5" stroke-width="1.3" />
+            <text x="32" y="180" fill="#171614" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">SKILL.md (Single-Read)</text>
+            <text x="32" y="198" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">Agent 单次读取决策矩阵</text>
+
+            <path d="M240 47 H286 V117 H318 M240 117 H318 M240 184 H286 V117" stroke="#171614" stroke-width="1.5" />
+            <polygon points="318,112 328,117 318,122" fill="#171614" />
+
+            <rect x="330" y="54" width="236" height="126" rx="6" fill="#1A1A18" />
+            <text x="348" y="84" fill="#E89B4C" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">ZERO-DEP ENGINE (NODE &gt;=18)</text>
+            <text x="348" y="112" fill="#FAF8F4" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600">ds.mjs + composer.mjs</text>
+            <text x="348" y="138" fill="#B5AFA6" font-family="IBM Plex Mono, monospace" font-size="11.5">5 Slots · 6 Palettes · 6 Fonts</text>
+            <text x="348" y="158" fill="#6EE7B7" font-family="IBM Plex Mono, monospace" font-size="11.5">Audit-Verified HTML Output</text>
+
+            <path d="M566 117 H612 M612 36 V196 M612 36 H648 M612 89 H648 M612 142 H648 M612 196 H648" stroke="#78736A" stroke-width="1.4" />
+
+            <rect x="652" y="16" width="292" height="38" rx="4" fill="#FDFCFA" stroke="#171614" stroke-width="1.3" />
+            <text x="668" y="40" fill="#C84326" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">compose / generate</text>
+            <text x="804" y="40" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">配色 × 字体全自动建站</text>
+
+            <rect x="652" y="70" width="292" height="38" rx="4" fill="#FDFCFA" stroke="#D5CFC5" stroke-width="1.2" />
+            <text x="668" y="94" fill="#171614" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">emit</text>
+            <text x="720" y="94" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">css / tailwind / scss / ts / json</text>
+
+            <rect x="652" y="124" width="292" height="38" rx="4" fill="#FDFCFA" stroke="#D5CFC5" stroke-width="1.2" />
+            <text x="668" y="148" fill="#171614" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">audit / --fix</text>
+            <text x="774" y="148" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">静态审计与有界安全吸附</text>
+
+            <rect x="652" y="178" width="292" height="38" rx="4" fill="#FDFCFA" stroke="#D5CFC5" stroke-width="1.2" />
+            <text x="668" y="202" fill="#171614" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">check-dom / self-test</text>
+            <text x="830" y="202" fill="#57534C" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12">真机盒模型 &amp; CI</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Quick Install & CLI Cookbook -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-index">07 / QUICK START &amp; CLI</p>
+            <h2 class="section-title">快速安装与 v4.1 CLI 速查手册</h2>
+          </div>
+          <p class="section-subtitle">
+            克隆即成为 Antigravity / Codex / Muse 全局或工作区 Skill，仅需内置 Node.js (&gt;= 18)，无需安装任何第三方依赖。
+          </p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-tabs" role="tablist" aria-label="选择安装方式">
+            <button type="button" class="install-tab" id="inst-tab-unix" role="tab" aria-selected="true" data-install="unix">
+              Antigravity 全局（macOS / Linux）
+            </button>
+            <button type="button" class="install-tab" id="inst-tab-win" role="tab" aria-selected="false" data-install="win">
+              Windows PowerShell
+            </button>
+            <button type="button" class="install-tab" id="inst-tab-ws" role="tab" aria-selected="false" data-install="workspace">
+              仅当前工作区生效
+            </button>
+          </div>
+          <div class="install-body">
+            <p class="install-note" id="install-note"></p>
+            <div class="cmd-block">
+              <code id="install-cmd-text"></code>
+              <button type="button" class="btn btn-ghost-dark" id="btn-copy-install">复制命令</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cookbook-list" id="cli-cookbook" aria-label="CLI 常用命令速查"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span><strong>design-system-layouts-skill</strong> v4.1 Curated · MIT License</span>
+        <span class="footer-colophon">
+          Dogfooding: tokens emitted via <code>ds.mjs emit carbon</code> · verified with <code>ds.mjs audit carbon docs/</code> (0 violations)
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/wszbdy/design-system-layouts-skill" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/wszbdy/design-system-layouts-skill/blob/main/specs.json" target="_blank" rel="noopener noreferrer">specs.json</a>
+        <a href="https://github.com/wszbdy/design-system-layouts-skill/blob/main/effects.json" target="_blank" rel="noopener noreferrer">effects.json</a>
+        <a href="https://github.com/wszbdy/design-system-layouts-skill/blob/main/scripts/ds.mjs" target="_blank" rel="noopener noreferrer">scripts/ds.mjs</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+  <script src="./specs-data.js"></script>
+  <script src="./composer-browser.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

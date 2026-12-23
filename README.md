@@ -1,8 +1,8 @@
-# design-system-layouts-skill
+# design-system-layouts-skill (v5.0)
 
-将 6 家主流设计系统的官方布局、间距、栅格与响应式断点规范沉淀为 **单一真相源（`specs.json`）+ 零依赖确定性引擎（`scripts/ds.mjs`）**，可直接作为 Antigravity / Agent Skills 技能安装使用。
+将 **6 家主流设计系统**（layout/spacing/grid/breakpoints）、**Apple × Google 极简美学规范（`apple/DESIGN.md` × `gemini-frontend-design`）**、**20 个精选动效与液态玻璃组件**（含零依赖 **Apple Liquid Glass 滑动切换器**）、**7 套多配色方案** 与 **6 套中英文字体搭配** 沉淀为 **单一真相源（`specs.json` + `effects.json`）+ 零依赖确定性引擎（`scripts/ds.mjs` + `scripts/composer.mjs`）**，支持**极简旗舰发布页与多配色动效舞台双模式全自动建站**，导出即通过零违规设计系统审计，可直接作为 Antigravity / Codex / Muse / Agent Skills 安装使用。
 
-## 覆盖的 6 大设计系统
+## 1. 覆盖的 6 大设计系统（`specs.json`）
 
 | ID | 设计系统 | 基准与刻度 | 栅格 / 断点核心 | 官方规范 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -13,16 +13,31 @@
 | `atlassian` | **Atlassian Design System** | `8px` 百分比命名（`space.0`–`1000` + 负值） | 6 档断点（`0/480/768/1024/1440/1768px`）+ `Stack`/`Inline`/`Box` 父控间距 | https://atlassian.design/foundations/spacing/ |
 | `antd` | **Ant Design** | `8px`（`sizeUnit: 4`，`4–32px`） | 24 栏栅格（`576/768/992/1200/1600px`）+ Gutter `16+8n` + 顶栏 `48+8n` / 侧栏 `200+8n` | https://ant.design/docs/spec/layout |
 
-## 架构亮点（为什么不是纯 Markdown 文档）
+## 2. 双架构风格：Apple × Google 极简模式 + 动效舞台模式（v5.0 新增）
 
-- **单次读取完备**：精简 `SKILL.md`（2.7 KB，34 行，222 字符 Frontmatter）直接内联 6 家决策微表，无需多轮读取大段参考文档。
-- **单一真相源（Single Source of Truth）**：6 家规范数值全部集中在 `specs.json`，Token 生成、样式审计与文档漂移检测共享同一份数据。
-- **零外部依赖，毫秒级确定性执行**：`scripts/ds.mjs` 仅依赖内置 Node.js（>= 18）：
-  - **Token 直接生成（`emit`）**：支持 `css` / `tailwind`（v4 `@theme`）/ `scss` / `ts` / `json`，0 手抄错误、0 LLM 输出 token 浪费。
-  - **多语法静态审计（`audit`）**：支持 `.css` / `.scss` / `.less` / `.html` / `.tsx` / `.jsx`，自动跳过注释与 `calc()`/`var()`/`env()`，并对超出刻度的布局偏移（如 `540px`）提供有界保护，不误伤版面；实测扫描 3,835 行 / 64.4 KB CSS 仅需 **~8 ms**。
-  - **安全批量吸附（`--fix`）**：默认 `--dry-run` 预览 diff，显式传 `--apply` 才写入。
-  - **真实视口盒模型检测（`check-dom`）**：复用项目已有 `playwright-core` + 本机 Edge/Chrome（零额外下载），按官方断点检查真实 `overflow-x`、计算后的交互热区尺寸和超长文本行宽。
-  - **按需项目级 Hook（`init-hook`）**：可选为单个前端工作区生成 `.agents/hooks.json`，不污染全局环境。
+| Style ID | 风格模式 | 核心特性 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| `apple-minimal` | **苹果 × 谷歌极简叙事** | 融合 `apple/DESIGN.md` 与 `gemini-frontend-design` 减法法则（详见 [references/apple-google-minimal.md](./references/apple-google-minimal.md)）：纯黑 `#000000` / 纯白 `#ffffff` / 浅灰 `#f5f5f7` 满屏章节自然分隔、零 `01/02` 编号前缀、零嵌套描边卡片与顶栏杂讯，全部切换按钮内置 **Apple Liquid Glass 滑动折射玻璃滑块** 与滚动自适应 52px 磨砂顶栏。 | 旗舰产品发布页、AI 模型官网、极简品牌站（默认用于 `product-launch` 与 `--mood subtle`） |
+| `studio-showcase` | **多配色动效交互舞台** | 完整呈现极光 / 丝绸 / 液态铬背景、玻璃 / 聚光卡片、粘滞导航 / Dock 与内置 7 配色 × 6 字体实时切换舞台。 | 创意作品集、动效演示站、交互设计工坊 |
+
+## 3. 精选 4 大组件库（20 核心组件）× 7 套配色 × 6 套中英文字体（`effects.json`）
+
+| Library ID | 组件库 | 收录的精选组件（共 20 个） | 官网 / 实现 |
+| :--- | :--- | :--- | :--- |
+| `apple-liquid-glass` | **Apple Liquid Glass (2)** | **Liquid Glass Switch**（弹簧滑动液态玻璃切换器，支持深浅自适应、指针追光与移动端 2×2 二维滑移）、**Liquid Glass Pill**（液态折射主按钮） | 零依赖内置原语（`ds.mjs` 直接生成） |
+| `react-bits` | **React Bits (12)** | Aurora、Silk、Liquid Chrome、Split Text、Blur Text、Shiny Text、Glass Surface、Spotlight Card、Gooey Nav、Dock、Magnet、Click Spark | https://reactbits.dev/ |
+| `aceternity` | **Aceternity UI (4)** | Aurora Background、Liquid Glass、Card Spotlight、Moving Border | https://ui.aceternity.com/components |
+| `motion-primitives` | **Motion Primitives (2)** | Dock、Spotlight | https://motion-primitives.com/docs |
+
+**7 套同类型配色方案（`--palette`，深浅双主题联动）**：
+- `apple-keynote`（苹果极简蓝 × 纯黑白灰，`#0071E3` / `#2997FF` / `#1D1D1F`）
+- `cyan-amber`（极光青 × 琥珀金） · `emerald-teal`（翡翠绿 × 冰川青） · `cobalt-ice`（钴蓝 × 冰银铬）
+- `coral-gold`（珊瑚橘 × 落日金） · `obsidian-chrome`（曜石液银 × 铂金光） · `rose-indigo`（霓虹玫红 × 湛蓝极光）
+
+**6 套中英文字体搭配（`--font`，支持 `--no-webfonts` 纯离线降级）**：
+- `apple-neo`（SF Pro × PingFang SC + SF Mono） · `tech-grotesk`（Space Grotesk × Noto Sans SC + JetBrains Mono）
+- `editorial-serif`（Instrument Serif × Noto Serif SC + IBM Plex Mono） · `ibm-precision`（IBM Plex Sans × IBM Plex Mono）
+- `fluent-humanist`（Segoe UI / Outfit × Source Han Sans + Fira Code） · `cyber-mono`（JetBrains Mono × IBM Plex Sans）
 
 ## 快速安装
 
@@ -44,30 +59,29 @@ git clone https://github.com/wszbdy/design-system-layouts-skill.git .agents/skil
 ## CLI 用法
 
 ```bash
-# 1. 查看 6 家规范速查
+# 1. 查看 6 家布局规范 / 20 个精选组件 / 2 种架构风格 / 7 套配色 / 6 套字体
 node scripts/ds.mjs spec all
-node scripts/ds.mjs spec carbon
+node scripts/ds.mjs effects all
+node scripts/ds.mjs effects styles
+node scripts/ds.mjs effects palettes
+node scripts/ds.mjs effects fonts
 
-# 2. 生成设计令牌（支持 css | tailwind | scss | ts | json）
-node scripts/ds.mjs emit fluent --format css --out src/tokens.css
-node scripts/ds.mjs emit carbon --format tailwind --out src/theme.css
-node scripts/ds.mjs emit atlassian --format ts --out src/tokens.ts
+# 2. 一键生成 Apple × Google 极简风 + Apple Liquid Glass 滑动切换器旗舰官网（零违规审计）
+node scripts/ds.mjs generate product-launch --style apple-minimal --system hig --palette apple-keynote --font apple-neo --brand "Gemini 4 Neon" --out dist/neon.html --audit
 
-# 3. 审计项目样式（违规返回 exit code 1）
-node scripts/ds.mjs audit fluent src/styles.css
-node scripts/ds.mjs audit carbon src/ --max-issues 20
+# 3. 按场景、风格、配色与字体智能自动搭配 5 槽位组件
+node scripts/ds.mjs compose ai-product --style studio-showcase --system hig --palette cyan-amber --font tech-grotesk
+node scripts/ds.mjs compose product-launch --style apple-minimal --format json
 
-# 4. 安全吸附偏离栅格的间距（先预览，确认后再 --apply）
-node scripts/ds.mjs audit fluent src/styles.css --fix
+# 4. 生成多配色动效舞台版完整网站（加 --no-webfonts 生成纯离线版）
+node scripts/ds.mjs generate editorial --style studio-showcase --palette obsidian-chrome --font editorial-serif --brand "Atelier" --out dist/editorial.html --audit
+
+# 5. 生成设计令牌（css | tailwind | scss | ts | json）与静态规范审计
+node scripts/ds.mjs emit hig --format css --out src/tokens.css
+node scripts/ds.mjs audit hig dist/neon.html
 node scripts/ds.mjs audit fluent src/styles.css --fix --apply
 
-# 5. 可选：按官方断点检查真实渲染 DOM（复用本地 playwright-core）
-node scripts/ds.mjs check-dom index.html hig --breakpoints compact,wide
-
-# 6. 可选：为当前工作区初始化 PostToolUse 自动审计 Hook
-node scripts/ds.mjs init-hook carbon --dir .
-
-# 7. 运行内置自检与零漂移测试
+# 6. 运行 v5.0 全量自检（6 系统 × 双模式 12 份整站零违规审计 + 内联 JS 校验 + SKILL.md 零漂移守卫）
 node scripts/ds.mjs self-test
 ```
 

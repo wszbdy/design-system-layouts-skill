@@ -5,6 +5,9 @@
  *   spec [system]
  *   emit <system> [--format css|tailwind|scss|ts|json] [--out <file>]
  *   audit <system> <path...> [--format text|json] [--max-issues N] [--snap-max-delta N] [--root-px 16] [--fix] [--apply]
+ *   effects [library|slot|palettes|fonts|styles] [--format text|json]
+ *   compose [scenario] [--system auto|<id>] [--style auto|apple-minimal|studio-showcase] [--mood subtle|balanced|expressive] [--theme light|dark|auto] [--palette auto|<id>] [--font auto|<id>] [--library all|<lib>] [--seed N] [--format text|json]
+ *   generate [scenario] [--system auto|<id>] [--style auto|apple-minimal|studio-showcase] [--mood ...] [--theme ...] [--palette auto|<id>] [--font auto|<id>] [--no-webfonts] [--brand "..."] [--title "..."] [--out <file.html>] [--audit]
  *   check-dom <url-or-file> <system> [--breakpoints a,b]
  *   init-hook <system> [--dir <workspace>]
  *   self-test
@@ -14,13 +17,17 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import vm from 'node:vm';
+import { SLOT_ORDER, STYLE_ORDER, PALETTE_ORDER, FONT_ORDER, composeRecipe, evaluateRecipe, generateSiteHtml } from './composer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(__dirname, '..');
 const SPECS_PATH = path.join(SKILL_ROOT, 'specs.json');
+const EFFECTS_PATH = path.join(SKILL_ROOT, 'effects.json');
 const SKILL_MD_PATH = path.join(SKILL_ROOT, 'SKILL.md');
 
 const SPECS = JSON.parse(fs.readFileSync(SPECS_PATH, 'utf8'));
+const EFFECTS = fs.existsSync(EFFECTS_PATH) ? JSON.parse(fs.readFileSync(EFFECTS_PATH, 'utf8')) : null;
 
 function resolveSystem(input) {
   if (!input) return null;
@@ -878,6 +885,140 @@ try {
   return 0;
 }
 
+/* ---------- Effects, Auto-Compose & Auto-Generate ---------- */
+function cmdEffects(pos, flags) {
+  if (!EFFECTS) { console.error('effects.json not found.'); return 2; }
+  const filter = (pos[0] || 'all').toLowerCase();
+  if (filter === 'palettes') {
+    const pals = Object.values(EFFECTS.palettes || {});
+    if (flags.format === 'json') {
+      console.log(JSON.stringify({ count: pals.length, palettes: pals }, null, 2));
+      return 0;
+    }
+    for (const p of pals) {
+      console.log(`${p.id.padEnd(16)} | ${p.swatches.join(' / ').padEnd(28)} | ${p.name} (${p.en})`);
+    }
+    console.log(`Total: ${pals.length} colorway palette(s).`);
+    return 0;
+  }
+  if (filter === 'fonts') {
+    const fonts = Object.values(EFFECTS.fonts || {});
+    if (flags.format === 'json') {
+      console.log(JSON.stringify({ count: fonts.length, fonts }, null, 2));
+      return 0;
+    }
+    for (const f of fonts) {
+      console.log(`${f.id.padEnd(16)} | ${f.tag.padEnd(7)} | ${f.en.padEnd(36)} | ${f.name}`);
+    }
+    console.log(`Total: ${fonts.length} curated bilingual font pairing(s).`);
+    return 0;
+  }
+  if (filter === 'styles') {
+    const styles = Object.values(EFFECTS.styles || {});
+    if (flags.format === 'json') {
+      console.log(JSON.stringify({ count: styles.length, styles }, null, 2));
+      return 0;
+    }
+    for (const st of styles) {
+      console.log(`${st.id.padEnd(16)} | ${st.en.padEnd(28)} | ${st.name}`);
+    }
+    console.log(`Total: ${styles.length} architectural style(s).`);
+    return 0;
+  }
+  let list = EFFECTS.effects;
+  if (filter !== 'all') {
+    list = list.filter((e) => e.library === filter || e.slot.toLowerCase() === filter || e.id === filter);
+  }
+  if (flags.format === 'json') {
+    console.log(JSON.stringify({ libraries: EFFECTS.libraries, styles: EFFECTS.styles, palettes: EFFECTS.palettes, fonts: EFFECTS.fonts, count: list.length, effects: list }, null, 2));
+    return 0;
+  }
+  if (!list.length) {
+    console.error(`No effects matched filter: ${filter}. Libraries: ${Object.keys(EFFECTS.libraries).join(', ')} | palettes | fonts | styles`);
+    return 2;
+  }
+  for (const e of list) {
+    console.log(`${e.id.padEnd(21)} | ${e.library.padEnd(19)} | ${e.slot.padEnd(12)} | cost=${e.cost} | ${e.energy.padEnd(10)} | ${e.zhName} (${e.name})`);
+  }
+  console.log(`Total: ${list.length} curated effect(s) across ${new Set(list.map((e) => e.library)).size} library/libraries + ${Object.keys(EFFECTS.palettes || {}).length} palettes + ${Object.keys(EFFECTS.fonts || {}).length} fonts + ${Object.keys(EFFECTS.styles || {}).length} styles.`);
+  return 0;
+}
+
+function cmdCompose(pos, flags) {
+  if (!EFFECTS) { console.error('effects.json not found.'); return 2; }
+  const recipe = composeRecipe(SPECS, EFFECTS, {
+    scenario: pos[0] || flags.scenario || 'product-launch',
+    system: flags.system || 'auto',
+    style: flags.style || 'auto',
+    mood: flags.mood || 'auto',
+    theme: flags.theme || 'auto',
+    palette: flags.palette || 'auto',
+    font: flags.font || 'auto',
+    library: flags.library || 'all',
+    seed: flags.seed ? Number(flags.seed) : 0
+  });
+  if (flags.format === 'json') {
+    console.log(JSON.stringify(recipe, null, 2));
+    return 0;
+  }
+  console.log(`[compose] scenario=${recipe.scenarioId} (${recipe.scenarioName}) | style=${recipe.style} | system=${recipe.systemId} | mood=${recipe.mood} | theme=${recipe.theme} | palette=${recipe.paletteId} (${recipe.paletteName}) | font=${recipe.fontId} (${recipe.fontName})`);
+  console.log(`Score: ${recipe.score}/100 | Motion Cost: ${recipe.totalCost}/${recipe.maxCost} | Libraries: ${recipe.librariesUsed.join(', ')}`);
+  for (const slot of SLOT_ORDER) {
+    const eff = recipe.effects.find((e) => e.slot === slot);
+    if (!eff) continue;
+    console.log(`  ${slot.padEnd(12)} -> ${eff.id.padEnd(21)} [${eff.library}] ${eff.zhName} (${eff.name}) | cost=${eff.cost}`);
+    if (recipe.rationale?.[slot]) console.log(`                  ${recipe.rationale[slot]}`);
+  }
+  if (recipe.conflicts.length) console.log(`Conflicts: ${recipe.conflicts.join('; ')}`);
+  if (recipe.warnings.length) console.log(`Warnings: ${recipe.warnings.join('; ')}`);
+  return recipe.conflicts.length > 0 ? 1 : 0;
+}
+
+function cmdGenerate(pos, flags) {
+  if (!EFFECTS) { console.error('effects.json not found.'); return 2; }
+  const recipe = composeRecipe(SPECS, EFFECTS, {
+    scenario: pos[0] || flags.scenario || 'product-launch',
+    system: flags.system || 'auto',
+    style: flags.style || 'auto',
+    mood: flags.mood || 'auto',
+    theme: flags.theme || 'auto',
+    palette: flags.palette || 'auto',
+    font: flags.font || 'auto',
+    library: flags.library || 'all',
+    seed: flags.seed ? Number(flags.seed) : 0
+  });
+  const html = generateSiteHtml(SPECS, EFFECTS, recipe, {
+    style: flags.style || recipe.style,
+    brand: flags.brand,
+    headline: flags.title || flags.headline,
+    subhead: flags.subhead,
+    ctaPrimary: flags.cta,
+    includeWebfonts: !flags['no-webfonts']
+  });
+
+  if (flags.out) {
+    const dest = path.resolve(flags.out);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, html, 'utf8');
+    console.log(
+      `Generated [${recipe.scenarioId}/${recipe.style}/${recipe.systemId}/${recipe.theme}/${recipe.paletteId}/${recipe.fontId}] score=${recipe.score}/100 cost=${recipe.totalCost}/${recipe.maxCost} -> ${dest} (${Buffer.byteLength(html)} bytes)`
+    );
+    if (flags.audit) {
+      const sys = SPECS.systems[recipe.systemId];
+      const r = auditFile(dest, sys, { snapMaxDelta: 4, rootPx: 16, checkHitTargets: true });
+      const bad = r.issues.filter((i) => i.kind !== 'layout-offset');
+      console.log(`Auto-audit [${sys.id}]: decls=${r.stats.decls} issues=${bad.length}`);
+      if (bad.length > 0) {
+        for (const it of bad.slice(0, 8)) console.log(`  [${it.kind}] L${it.line} ${it.prop}: ${it.value}`);
+        return 1;
+      }
+    }
+  } else {
+    process.stdout.write(html);
+  }
+  return 0;
+}
+
 /* ---------- Self-Test & Drift Guard ---------- */
 function cmdSelfTest() {
   const t0 = performance.now();
@@ -905,7 +1046,7 @@ function cmdSelfTest() {
     }
   }
 
-  // 3. Verify parser edge cases + fix dry-run/apply idempotence in temp dir
+  // 3. Verify parser edge cases + fix dry-run/apply idempotence + auto-generate audit in temp dir
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ds-test-'));
   try {
     const cssFile = path.join(tmp, 'sample.css');
@@ -932,7 +1073,6 @@ function cmdSelfTest() {
     assert(media.length === 1 && media[0].px === 700, '700px media mismatch caught, 768px allowed');
     assert(hits.length === 1 && hits[0].px === 24, '24px button hit-warn caught');
 
-    // Apply edits and confirm idempotence & 540px untouched
     const fixedCss = applyEdits(r1.raw, r1.edits);
     assert(fixedCss.includes('padding: 12px 16px; gap: 8px; margin-left: 540px;'), 'Safe snap & 540px preserved');
     assert(fixedCss.includes('/* padding: 13px;'), 'Comments preserved');
@@ -941,26 +1081,96 @@ function cmdSelfTest() {
     const r2 = auditFile(cssFile, SPECS.systems.atlassian, { snapMaxDelta: 4, rootPx: 16, checkHitTargets: true });
     assert(r2.issues.filter((i) => i.kind === 'off-scale').length === 0, 'Idempotent after apply');
 
-    // TSX inline style check
     const tsxFile = path.join(tmp, 'Card.tsx');
     fs.writeFileSync(tsxFile, `// padding: 13\nexport const C = () => <div style={{ padding: 13, gap: "16px 7px", marginLeft: 540 }} />;`, 'utf8');
     const rTsx = auditFile(tsxFile, SPECS.systems.carbon, { snapMaxDelta: 4, rootPx: 16, checkHitTargets: false });
     assert(rTsx.issues.filter((i) => i.kind === 'off-scale').length === 2, 'TSX numeric + string spacing detected');
     assert(rTsx.issues.filter((i) => i.kind === 'layout-offset').length === 1, 'TSX 540 protected');
+
+    // 4. Verify v5.0 curated effects.json (4 libs, 20 FX, 7 palettes, 6 fonts, 2 styles), auto-pairing & 0-violation generated sites
+    assert(EFFECTS && Object.keys(EFFECTS.libraries).length === 4, `Expected 4 curated UI libraries, got ${Object.keys(EFFECTS.libraries).length}`);
+    assert(EFFECTS.effects.length === 20, `Expected 20 curated effects, got ${EFFECTS.effects.length}`);
+    assert(Object.keys(EFFECTS.palettes || {}).length === 7, `Expected 7 colorway palettes, got ${Object.keys(EFFECTS.palettes || {}).length}`);
+    assert(Object.keys(EFFECTS.fonts || {}).length === 6, `Expected 6 bilingual font pairings, got ${Object.keys(EFFECTS.fonts || {}).length}`);
+    assert(Object.keys(EFFECTS.styles || {}).length === 2, `Expected 2 architectural styles, got ${Object.keys(EFFECTS.styles || {}).length}`);
+    const effIds = new Set(EFFECTS.effects.map((e) => e.id));
+    for (const eff of EFFECTS.effects) {
+      assert(EFFECTS.libraries[eff.library], `Valid library ${eff.library}`);
+      assert(SLOT_ORDER.includes(eff.slot), `Valid slot ${eff.slot}`);
+      for (const cid of eff.conflictsWith || []) {
+        assert(effIds.has(cid), `Conflict ref ${cid} exists in effects.json`);
+      }
+    }
+    const scenarioIds = Object.keys(EFFECTS.scenarios);
+    for (const scId of scenarioIds) {
+      for (const mood of ['subtle', 'balanced', 'expressive']) {
+        const rec = composeRecipe(SPECS, EFFECTS, { scenario: scId, mood });
+        assert(rec.effects.length === SLOT_ORDER.length, `Compose ${scId}/${mood} fills ${SLOT_ORDER.length} slots`);
+        assert(rec.conflicts.length === 0, `Compose ${scId}/${mood} has 0 conflicts`);
+        assert(rec.budgetOk, `Compose ${scId}/${mood} respects budget (${rec.totalCost}/${rec.maxCost})`);
+        assert(EFFECTS.palettes[rec.paletteId], `Valid colorway palette ${rec.paletteId}`);
+        assert(EFFECTS.fonts[rec.fontId], `Valid bilingual font ${rec.fontId}`);
+        assert(STYLE_ORDER.includes(rec.style), `Valid style ${rec.style}`);
+      }
+    }
+    // Verify BOTH apple-minimal and studio-showcase across ALL 6 design systems (12 audited sites + JS syntax checks)
+    for (const style of STYLE_ORDER) {
+      for (let i = 0; i < ids.length; i++) {
+        const sysId = ids[i];
+        const scId = style === 'apple-minimal' && i === 0 ? 'product-launch' : scenarioIds[i % scenarioIds.length];
+        const palId = PALETTE_ORDER[i % PALETTE_ORDER.length];
+        const fontId = FONT_ORDER[i % FONT_ORDER.length];
+        const rec = composeRecipe(SPECS, EFFECTS, {
+          scenario: scId,
+          system: sysId,
+          style,
+          mood: style === 'apple-minimal' ? 'subtle' : (i % 2 === 0 ? 'balanced' : 'expressive'),
+          palette: palId,
+          font: fontId
+        });
+        const htmlOnline = generateSiteHtml(SPECS, EFFECTS, rec, { style, includeWebfonts: true });
+        const htmlOffline = generateSiteHtml(SPECS, EFFECTS, rec, { style, includeWebfonts: false });
+        assert(htmlOnline.includes('fonts.googleapis.com'), `Generated ${style} online HTML includes Google Fonts for ${fontId}`);
+        assert(!htmlOffline.includes('fonts.googleapis.com'), `Generated ${style} offline HTML omits Google Fonts for ${fontId}`);
+        assert(htmlOnline.includes('--font-display:'), `Generated ${style} HTML sets --font-display for ${fontId}`);
+        if (style === 'apple-minimal') {
+          assert(htmlOnline.includes('data-lg-group') && htmlOnline.includes('lg-thumb'), `apple-minimal embeds Apple Liquid Glass sliding controls`);
+        }
+        const scriptMatch = htmlOnline.match(/<script>([\s\S]*?)<\/script>/);
+        assert(scriptMatch && scriptMatch[1], `Generated ${style}/${sysId} has inline script`);
+        new vm.Script(scriptMatch[1]);
+        const genPath = path.join(tmp, `gen-${style}-${sysId}.html`);
+        fs.writeFileSync(genPath, htmlOnline, 'utf8');
+        const ar = auditFile(genPath, SPECS.systems[sysId], { snapMaxDelta: 4, rootPx: 16, checkHitTargets: true });
+        const hard = ar.issues.filter((x) => x.kind !== 'layout-offset');
+        assert(hard.length === 0, `Generated ${style} site for ${sysId}/${palId}/${fontId} failed audit: ${JSON.stringify(hard.slice(0, 3))}`);
+      }
+    }
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 
-  // 4. Verify SKILL.md <-> specs.json zero-drift check
+  // 5. Verify SKILL.md <-> specs.json & effects.json zero-drift check
   if (fs.existsSync(SKILL_MD_PATH)) {
     const md = fs.readFileSync(SKILL_MD_PATH, 'utf8');
     for (const id of ids) {
       assert(md.includes(`\`${id}\``), `SKILL.md lists system id \`${id}\``);
     }
+    if (EFFECTS) {
+      for (const libId of Object.keys(EFFECTS.libraries)) {
+        assert(md.includes(`\`${libId}\``), `SKILL.md lists effect library \`${libId}\``);
+      }
+      for (const fontId of Object.keys(EFFECTS.fonts || {})) {
+        assert(md.includes(`\`${fontId}\``), `SKILL.md lists font pairing \`${fontId}\``);
+      }
+      for (const stId of Object.keys(EFFECTS.styles || {})) {
+        assert(md.includes(`\`${stId}\``), `SKILL.md lists architectural style \`${stId}\``);
+      }
+    }
     assert(/^---\r?\n[\s\S]+?\r?\n---/.test(md), 'SKILL.md has valid YAML frontmatter');
   }
 
-  console.log(`SELF-TEST PASS: 6 systems, 30 emit formats, CSS/TSX/comment/calc/540px/idempotence/drift OK (${Math.round(performance.now() - t0)}ms)`);
+  console.log(`SELF-TEST PASS: 6 systems, 30 emit formats, 4 curated libs (20 FX) x 7 palettes x 6 fonts x 2 styles, 21 auto-recipes, 12 generated sites 0-violation audited (${Math.round(performance.now() - t0)}ms)`);
   return 0;
 }
 
@@ -974,11 +1184,14 @@ try {
   if (cmd === 'spec') code = cmdSpec(rest);
   else if (cmd === 'emit') code = cmdEmit(rest, flags);
   else if (cmd === 'audit') code = cmdAudit(rest, flags);
+  else if (cmd === 'effects') code = cmdEffects(rest, flags);
+  else if (cmd === 'compose') code = cmdCompose(rest, flags);
+  else if (cmd === 'generate') code = cmdGenerate(rest, flags);
   else if (cmd === 'check-dom') code = await cmdCheckDom(rest, flags);
   else if (cmd === 'init-hook') code = cmdInitHook(rest, flags);
   else if (cmd === 'self-test') code = cmdSelfTest();
   else {
-    console.log('Usage: node ds.mjs <spec|emit|audit|check-dom|init-hook|self-test> [args...]');
+    console.log('Usage: node ds.mjs <spec|emit|audit|effects|compose|generate|check-dom|init-hook|self-test> [args...]');
     code = cmd ? 2 : 0;
   }
 } catch (err) {
